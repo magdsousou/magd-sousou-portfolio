@@ -49,6 +49,11 @@ const translations = {
 };
 const toggle = document.getElementById("languageToggle");
 const year = document.getElementById("year");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+function closeMenu(){mainNav.classList.remove("is-open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label",currentLanguage==="ar"?"فتح القائمة":"Open navigation");}
+menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("is-open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?(currentLanguage==="ar"?"إغلاق القائمة":"Close navigation"):(currentLanguage==="ar"?"فتح القائمة":"Open navigation"));});
+mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
 year.textContent = new Date().getFullYear();
 let currentLanguage = "en";
 function setLanguage(language) {
@@ -63,6 +68,7 @@ function setLanguage(language) {
   });
   toggle.innerHTML = language === "en" ? 'عربي <span>↗</span>' : 'English <span>↗</span>';
   toggle.setAttribute("aria-label", language === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية");
+  if(menuToggle) menuToggle.setAttribute("aria-label",language==="ar"?"فتح القائمة":"Open navigation");
   document.title = language === "en" ? "Magd Sousou — Visual Artist & Designer" : "مجد سوسو — فنان تشكيلي ومصمم بصري";
 }
 toggle.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "ar" : "en"));
