@@ -10,7 +10,8 @@ const translations = {
     designTitle:"Graphic Design & Branding",designDesc:"Visual identities and design systems with a distinct point of view.",
     contentTitle:"Content Creation",contentDesc:"Visual storytelling shaped around voice, rhythm, and connection.",
     fineTitle:"Fine Arts",fineDesc:"Explorations of sensory and psychological contradictions.",
-    workDisclaimer:"Selected work images will be added to these spaces as the portfolio is curated.",
+    workDisclaimer:"Selected work images from other disciplines will be added as the portfolio is curated.",
+    galleryTitle:"Photographic stories.",galleryNote:"A selection of moments, people, and places observed through the camera.",
     statement:"“I am interested in the details that shape how we see and experience the world — and in the space between what is visible and what is felt.”",
     aboutTitle:"A little context.",aboutSide:"DAMASCUS, SYRIA<br>WORKING ACROSS DISCIPLINES",aboutLabel:"ABOUT ME<br>AND MY APPROACH",
     aboutText:"I’m Magd Sousou, a Syrian visual artist, photographer, visual designer, and creative project founder. My work moves across different visual disciplines, exploring the relationship between images, ideas, and human experiences. With a background in fine arts and professional experience in photography, graphic design, and content creation, I approach each project as an opportunity to communicate ideas through a thoughtful visual language. Alongside my creative practice, I founded Penguin Family, an art-focused creative community where I lead a team, develop initiatives, and oversee creative projects that bring people together through art and collaboration. I’m interested in the details that shape how we see and experience the world, and in creating work that balances artistic expression with clarity, purpose, and meaningful communication.",
@@ -33,7 +34,8 @@ const translations = {
     designTitle:"التصميم الغرافيكي والهويات البصرية",designDesc:"هويات وأنظمة بصرية تحمل رؤية واضحة وشخصية مميزة.",
     contentTitle:"صناعة المحتوى",contentDesc:"سرد بصري يتشكل من النبرة والإيقاع والقدرة على التواصل.",
     fineTitle:"الفنون التشكيلية",fineDesc:"استكشاف التناقضات الحسية والنفسية في التجربة الإنسانية.",
-    workDisclaimer:"ستُضاف مختارات الأعمال والصور الفعلية إلى هذه المساحات مع استكمال انتقاء محتوى الموقع.",
+    workDisclaimer:"ستُضاف مختارات الأعمال من التخصصات الأخرى مع استكمال انتقاء محتوى الموقع.",
+    galleryTitle:"حكايات فوتوغرافية.",galleryNote:"مختارات من اللحظات والأشخاص والأماكن كما رصدتها عدستي.",
     statement:"«تستوقفني التفاصيل التي تشكّل رؤيتنا للعالم وتجربتنا فيه، والمسافة بين ما نراه وما نشعر به.»",
     aboutTitle:"بعض التفاصيل.",aboutSide:"دمشق، سوريا<br>عمل عابر للتخصصات",aboutLabel:"من أنا<br>وكيف أعمل",
     aboutText:"أنا مجد سوسو، فنان تشكيلي ومصور فوتوغرافي ومصمم بصري ومؤسس مشاريع إبداعية من سوريا. تتنقل ممارستي بين تخصصات بصرية مختلفة، مستكشفاً العلاقة بين الصور والأفكار والتجارب الإنسانية. انطلاقاً من خلفيتي في الفنون الجميلة وخبرتي في التصوير والتصميم الغرافيكي وصناعة المحتوى، أتعامل مع كل مشروع بوصفه فرصة للتعبير عن فكرة من خلال لغة بصرية مدروسة. وإلى جانب ممارستي الفنية، أسست «بطاريق» (Penguin Family)، وهي مساحة إبداعية مهتمة بالفن، أقود فيها فريقاً وأطوّر مبادرات وأشرف على مشاريع تجمع الناس من خلال الفن والعمل المشترك. تستوقفني التفاصيل التي تشكّل رؤيتنا للعالم وتجربتنا فيه، وأسعى إلى إنتاج أعمال توازن بين التعبير الفني والوضوح والغاية والتواصل ذي المعنى.",
@@ -66,6 +68,8 @@ function setLanguage(language) {
     const key = element.dataset.i18n;
     if (translations[language][key]) element.innerHTML = translations[language][key];
   });
+  document.querySelectorAll("[data-gallery-title]").forEach((el) => { const names = { "ali": ["Ali", "جلسة علي"], "zena-1": ["Zena — I", "زينة — 1"], "zena-2": ["Zena — II", "زينة — 2"], "yara": ["Yara", "يارا"], "wadi-alnassara": ["Wadi Al-Nassara", "وادي النصارى"] }; el.textContent = names[el.dataset.galleryTitle][language === "ar" ? 1 : 0]; });
+  document.querySelectorAll(".photo-count").forEach((el) => { const count = el.parentElement.nextElementSibling?.querySelectorAll("img").length || 0; el.textContent = language === "ar" ? count + " صورة" : count + " IMAGES"; });
   toggle.innerHTML = language === "en" ? 'عربي <span>↗</span>' : 'English <span>↗</span>';
   toggle.setAttribute("aria-label", language === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية");
   if(menuToggle) menuToggle.setAttribute("aria-label",language==="ar"?"فتح القائمة":"Open navigation");
