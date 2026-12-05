@@ -83,7 +83,7 @@
     if (action === "reset" && selected) { saveHistory(); delete edits[key()]; if (selectedOriginalStyle === null) selected.removeAttribute("style"); else selected.setAttribute("style", selectedOriginalStyle); selected.classList.remove("ce-selected"); selected = null; selectedKey = ""; selectedOriginalStyle = null; updateInspector(); toast("Element restored to original style"); }
     if (action === "delete" && selected?.dataset.editorAdded === "true") { saveHistory(); selected.remove(); edits.__addedBlocks = (edits.__addedBlocks || []).filter(item => item.blockKey !== selectedKey); selected = null; selectedKey = ""; updateInspector(); toast("Text block removed"); }
   });
-  $("ce-text").addEventListener("input", e => { if (!selected) return; edits[key()] = { ...current(), text:e.target.value }; selected.textContent = e.target.value; });
+  $("ce-text").addEventListener("input", e => { if (!selected) return; edits[key()] = { ...current(), text:e.target.value }; if (selected.dataset.editorAdded === "true") { const item = (edits.__addedBlocks || []).find(item => item.blockKey === selectedKey); if (item) item.text = e.target.value; } selected.textContent = e.target.value; });
   $("ce-font").addEventListener("change", e => update("font", e.target.value));
   $("ce-size").addEventListener("input", e => { $("ce-size-out").textContent = e.target.value + " px"; if (selected) { edits[key()] = {...current(),size:Number(e.target.value)}; apply(selected,selectedKey); } });
   $("ce-width").addEventListener("input", e => { $("ce-width-out").textContent = e.target.value + "%"; if (selected) { edits[key()] = {...current(),width:Number(e.target.value)}; apply(selected,selectedKey); } });
