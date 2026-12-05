@@ -4,7 +4,7 @@
   const STORAGE = "magd-portfolio-visual-edits-v2";
   let edits = {};
   try { edits = JSON.parse(localStorage.getItem(STORAGE) || "{}"); } catch (_) {}
-  let selected = null, selectedKey = "", dragging = false, startPoint = null;
+  let selected = null, selectedKey = "", selectedOriginalStyle = null, dragging = false, startPoint = null;
   let undoStack = [], redoStack = [];
   const language = () => document.documentElement.lang || "en";
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -50,7 +50,7 @@
     $("ce-width").value = d.width || 100; $("ce-color").value = d.color || "#123d32"; $("ce-align").value = d.align || "";
     $("ce-x").value = d.x || 0; $("ce-y").value = d.y || 0; $("ce-size-out").textContent = $("ce-size").value + " px"; $("ce-width-out").textContent = $("ce-width").value + "%";
   }
-  function select(el) { if (selected) selected.classList.remove("ce-selected"); selected = el; selectedKey = keyFor(el); if (selected) selected.classList.add("ce-selected"); updateInspector(); }
+  function select(el) { if (selected) selected.classList.remove("ce-selected"); selected = el; selectedKey = keyFor(el); selectedOriginalStyle = selected ? selected.getAttribute("style") : null; if (selected) selected.classList.add("ce-selected"); updateInspector(); }
   function restoreHistory(source, target) { if (!source.length) return; target.push(clone(edits)); edits = source.pop(); applyAll(); if (selected) selected.classList.remove("ce-selected"); selected = null; selectedKey = ""; updateInspector(); toast("Change history updated"); }
   function addText() {
     const block = document.createElement("p"); block.className = "ce-added-text"; block.textContent = "Double-click to edit this text";
@@ -80,8 +80,8 @@
     if (action === "save") { localStorage.setItem(STORAGE, JSON.stringify(edits)); toast("Saved in this browser"); }
     if (action === "export") { const blob = new Blob([JSON.stringify(edits, null, 2)], {type:"application/json"}); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "magd-portfolio-design.json"; a.click(); URL.revokeObjectURL(url); toast("Design file exported"); }
     if (action === "close") location.href = location.pathname + location.hash;
-    if (action === "reset" && selected) { saveHistory(); delete edits[key()]; selected.removeAttribute("style"); selected.classList.remove("ce-selected"); selected = null; selectedKey = ""; updateInspector(); toast("Element restored to original style"); }
-    if (action === "delete" && selected?.dataset.editorAdded === "true") { saveHistory(); selected.remove(); selected = null; selectedKey = ""; updateInspector(); toast("Text block removed"); }
+    if (action === "reset" && selected) { saveHistory(); delete edits[key()]; if (selectedOriginalStyle === null) selected.removeAttribute("style"); else selected.setAttribute("style", selectedOriginalStyle); selected.classList.remove("ce-selected"); selected = null; selectedKey = ""; selectedOriginalStyle = null; updateInspector(); toast("Element restored to original style"); }
+    if (action === "delete" && selected?.dataset.editorAdded === "true") { saveHistory(); selected.remove(); edits.__addedBlocks = (edits.__addedBlocks || []).filter(item => item.blockKey !== selectedKey); selected = null; selectedKey = ""; updateInspector(); toast("Text block removed"); }
   });
   $("ce-text").addEventListener("input", e => { if (!selected) return; edits[key()] = { ...current(), text:e.target.value }; selected.textContent = e.target.value; });
   $("ce-font").addEventListener("change", e => update("font", e.target.value));
