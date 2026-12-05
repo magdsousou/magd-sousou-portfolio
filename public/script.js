@@ -70,6 +70,7 @@ function setLanguage(language) {
   toggle.setAttribute("aria-label", language === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية");
   if(menuToggle) menuToggle.setAttribute("aria-label",language==="ar"?"فتح القائمة":"Open navigation");
   document.title = language === "en" ? "Magd Sousou — Visual Artist & Designer" : "مجد سوسو — فنان تشكيلي ومصمم بصري";
+  window.dispatchEvent(new Event("portfolio:languagechange"));
 }
 toggle.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "ar" : "en"));
 setLanguage("en");
