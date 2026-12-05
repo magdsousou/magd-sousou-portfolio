@@ -28,3 +28,6 @@ body[dir=rtl] .content-small{right:auto;left:8%}
 body[dir=rtl] .fine-circle{left:auto;right:15%}
 body[dir=rtl] .fine-shape{right:auto;left:22%}
 body[dir=rtl] .fine-small{left:auto;right:8%}
+
+/* Photography portfolio gallery */
+.photography-section{padding:30px 0 105px}.photo-collection{margin:0 0 62px}.photo-collection-heading{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--forest);padding:0 0 12px;margin-bottom:18px}.photo-collection-index{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.12em}.photo-collection-heading h3{font:700 clamp(20px,2.5vw,27px)/1.2 var(--sans);letter-spacing:-.04em;margin:0}.photo-count{margin-inline-start:auto;font-size:8px;font-weight:800;letter-spacing:.12em;color:var(--muted)}.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.photo-gallery figure{margin:0;overflow:hidden;background:var(--paper);aspect-ratio:4/5}.photo-gallery img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}.photo-gallery figure:hover img{transform:scale(1.035)}body[dir=rtl] .photo-collection-heading h3{letter-spacing:0}@media(max-width:760px){.photography-section{padding:10px 0 75px}.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo-collection{margin-bottom:44px}}
