@@ -18,7 +18,7 @@ function renderLanguage(){
  document.getElementById("artworkNumber").textContent="[ "+String(index+1).padStart(2,"0")+" — "+String(works.length).padStart(2,"0")+" ]";
  document.getElementById("artworkCollection").textContent=collectionName;
  document.getElementById("artworkCaption").textContent=collection==='sketches'?(lang==='ar'?'من مجموعة الدراسات والسكتشات':'From the sketches collection'):(lang==='ar'?'من المعرض الفردي الأول':'From the first solo exhibition');
- document.getElementById("backCollection").href=back;
+ document.getElementById("backCollection").href=back;document.getElementById("backCollectionInline").href=back;
  document.getElementById("backCollection").textContent=lang==='ar'?'العودة إلى المجموعة ↗':'BACK TO COLLECTION ↗';
 }
 document.getElementById("artworkImage").src=art.src;document.getElementById("artworkImage").alt=(collection==='sketches'?'Sketch ':'Artwork ')+art.id;
