@@ -21,7 +21,7 @@ function renderLanguage(){
   const material=lang==="ar"?detail[0]:(detail[0]==="فحم على ورق"?"Charcoal on paper":"Mixed media on canvas");
   document.getElementById("artworkDescription").textContent=lang==="ar"?material+" | "+detail[1]+"\n"+detail[2]:material+" | "+detail[1]+"\n"+detail[2];
  }else{
-  document.getElementById("artworkDescription").textContent=lang==="ar"?"تفاصيل الخامة والأبعاد ستُضاف لاحقاً.":"Medium and dimensions to be added.";
+  document.getElementById("artworkDescription").textContent=lang==="ar"?"حبر وألوان مائية وألوان خشب على ورق | 2025\\nA5":"Ink, watercolors and colored pencils on paper | 2025\\nA5";
  }
  document.getElementById("artworkNumber").textContent="[ "+String(index+1).padStart(2,"0")+" — "+String(works.length).padStart(2,"0")+" ]";
  document.getElementById("artworkCollection").textContent=collectionName;
