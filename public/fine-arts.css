@@ -69,3 +69,27 @@
  .artwork-information h1{margin-bottom:20px}
  .artwork-pagination{font-size:9px}
 }
+
+/* Studies in the Origin of Memory gallery */
+.sketches-page .exhibition-title-row h1{font-size:clamp(58px,8.4vw,112px)}
+.sketch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px}
+.sketch-tile{display:block;min-width:0;padding:0;border:0;background:none;text-align:inherit;cursor:zoom-in;color:var(--forest)}
+.sketch-image{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#e9e6dc;min-height:280px;aspect-ratio:4/5}
+.sketch-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s ease}
+.sketch-tile:hover .sketch-image img{transform:scale(1.025)}
+.sketch-image i{position:absolute;left:13px;bottom:13px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--forest);font:18px var(--sans);font-style:normal;opacity:0;transition:opacity .2s}
+.sketch-tile:hover .sketch-image i{opacity:1}
+.sketch-caption{display:flex;justify-content:space-between;padding-top:10px;font:600 9px var(--sans);color:var(--muted)}
+.sketch-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(12,20,17,.96);display:none;align-items:center;justify-content:center;padding:70px 8vw 45px}
+.sketch-lightbox.is-open{display:flex}
+.sketch-lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:14px}
+.sketch-lightbox figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.sketch-lightbox figcaption{font:11px var(--sans);color:#f7f5ed;letter-spacing:.12em}
+.sketch-lightbox button{position:absolute;border:0;background:none;color:#f7f5ed;cursor:pointer;font:32px var(--sans);padding:10px}
+.sketch-close{top:18px;right:25px;font-size:42px!important}
+.sketch-prev{left:22px;top:50%;transform:translateY(-50%)}.sketch-next{right:22px;top:50%;transform:translateY(-50%)}
+.sketches-related{padding:25px 0 85px;border-top:1px solid var(--line)}
+.sketches-related>a{display:flex;justify-content:space-between;align-items:center;padding-top:20px;color:var(--forest);text-decoration:none;font-size:clamp(20px,3vw,34px)}
+.sketches-related b{font:24px var(--sans);font-weight:400}
+@media(max-width:760px){.sketch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.sketch-image{min-height:190px}.sketch-lightbox{padding:65px 12px 35px}.sketch-prev{left:0}.sketch-next{right:0}.sketches-related{padding-bottom:60px}}
+@media(max-width:420px){.sketch-grid{grid-template-columns:1fr}.sketch-image{aspect-ratio:4/5}}
