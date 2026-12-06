@@ -85,6 +85,26 @@ function applyArabicDesign() {
   });
   setStyle(".hero .eyebrow", { fontSize: "11px", translate: "0px 0px" });
   if (arabic) document.querySelector(".hero .eyebrow")?.style.setProperty("translate", "-10px 11px");
+
+  // Imported visual-editor adjustments for the hero description and work link.
+  const imported = {
+    ar: [
+      [".hero-aside > p", 15, -33, true],
+      [".hero-aside .text-link span:first-child", 4, 4, true],
+      [".hero-aside .text-link", 19, -44, false]
+    ],
+    en: [
+      [".hero-aside > p", -86, 5, true],
+      [".hero-aside .text-link span:first-child", 0, 0, true],
+      [".hero-aside .text-link", -41, -32, false]
+    ]
+  };
+  imported[language].forEach(([selector, x, y, clearText]) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.style.translate = x || y ? `${x}px ${y}px` : "";
+    if (clearText) el.textContent = "";
+  });
 }
 function setLanguage(language) {
   currentLanguage = language;
