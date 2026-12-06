@@ -58,6 +58,34 @@ menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("is
 mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
 year.textContent = new Date().getFullYear();
 let currentLanguage = localStorage.getItem("portfolioLanguage") || "en";
+function applyArabicDesign() {
+  const arabic = currentLanguage === "ar";
+  const setStyle = (selector, styles) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    ["fontSize", "translate"].forEach((property) => { el.style[property] = ""; });
+    if (arabic) Object.assign(el.style, styles);
+  };
+  ["#mainNav a"].forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.style.fontSize = arabic ? "11px" : "";
+    });
+  });
+  setStyle(".hero .eyebrow", { fontSize: "11px", translate: "0px 0px" });
+  setStyle(".hero h1", { translate: "-1px -4px" });
+  setStyle("#work .section-heading h2", { fontSize: "12px" });
+  const aboutIndex = document.querySelector("#about .section-heading .section-index");
+  if (aboutIndex) aboutIndex.textContent = arabic ? "[ 03 — نبذة عنّي]" : "[ 03 — ABOUT ]";
+  const aboutSide = document.querySelector("#about .about-side-note");
+  if (aboutSide && arabic) aboutSide.textContent = "دمشق، سوريا";
+  setStyle("#about .about-side-note", { fontSize: "12px" });
+  ["#about .fact:nth-child(1) .fact-label", "#about .fact:nth-child(1) p",
+   "#about .fact:nth-child(2) .fact-label", "#about .fact:nth-child(2) p"].forEach((selector) => {
+    setStyle(selector, { fontSize: "12px" });
+  });
+  setStyle(".hero .eyebrow", { fontSize: "11px", translate: "0px 0px" });
+  if (arabic) document.querySelector(".hero .eyebrow")?.style.setProperty("translate", "-10px 11px");
+}
 function setLanguage(language) {
   currentLanguage = language;
   localStorage.setItem("portfolioLanguage", language);
@@ -75,6 +103,7 @@ function setLanguage(language) {
   toggle.setAttribute("aria-label", language === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية");
   if(menuToggle) menuToggle.setAttribute("aria-label",language==="ar"?"فتح القائمة":"Open navigation");
   document.title = language === "en" ? "Magd Sousou — Visual Artist & Designer" : "مجد سوسو — فنان تشكيلي ومصمم بصري";
+  applyArabicDesign();
   window.dispatchEvent(new Event("portfolio:languagechange"));
 }
 toggle.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "ar" : "en"));
