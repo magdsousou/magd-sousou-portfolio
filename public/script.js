@@ -57,9 +57,10 @@ function closeMenu(){mainNav.classList.remove("is-open");menuToggle.setAttribute
 menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("is-open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?(currentLanguage==="ar"?"إغلاق القائمة":"Close navigation"):(currentLanguage==="ar"?"فتح القائمة":"Open navigation"));});
 mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
 year.textContent = new Date().getFullYear();
-let currentLanguage = "en";
+let currentLanguage = localStorage.getItem("portfolioLanguage") || "en";
 function setLanguage(language) {
   currentLanguage = language;
+  localStorage.setItem("portfolioLanguage", language);
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
   document.body.dir = language === "ar" ? "rtl" : "ltr";
@@ -77,4 +78,4 @@ function setLanguage(language) {
   window.dispatchEvent(new Event("portfolio:languagechange"));
 }
 toggle.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "ar" : "en"));
-setLanguage("en");
+setLanguage(currentLanguage);
