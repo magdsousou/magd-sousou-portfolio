@@ -1,7 +1,7 @@
 const translations = {
   en: {
     navWork:"Work",navAbout:"About",navProjects:"Projects",navContact:"Contact",
-    heroName:"Magd<br><em>Sousou</em><span class="period">.</span>",heroKicker:"VISUAL ARTIST · PHOTOGRAPHER · DESIGNER",heroIntro:"A practice shaped by images, ideas, and human experience.",
+    heroName:'Magd<br><em>Sousou</em><span class="period">.</span>',heroKicker:"VISUAL ARTIST · PHOTOGRAPHER · DESIGNER",heroIntro:"A practice shaped by images, ideas, and human experience.",
     heroDescription:"I move between visual art, photography, design, and creative initiatives — building thoughtful visual languages for stories, people, and places.",
     exploreWork:"Explore selected work",heroFoot:"ARTISTIC EXPRESSION & MEANINGFUL COMMUNICATION",
     introText:"A multidisciplinary creative practice connecting visual expression with clear, purposeful communication.",
@@ -25,7 +25,7 @@ const translations = {
   },
   ar: {
     navWork:"الأعمال",navAbout:"نبذة عني",navProjects:"المشاريع",navContact:"تواصل",
-    heroName:"مجد<br><em>سوسو</em><span class="period">.</span>",heroKicker:"فنان تشكيلي · مصور فوتوغرافي · مصمم",heroIntro:"ممارسة إبداعية تتشكل من الصور والأفكار والتجربة الإنسانية.",
+    heroName:'مجد<br><em>سوسو</em><span class="period">.</span>',heroKicker:"فنان تشكيلي · مصور فوتوغرافي · مصمم",heroIntro:"ممارسة إبداعية تتشكل من الصور والأفكار والتجربة الإنسانية.",
     heroDescription:"أتنقل بين الفن التشكيلي والتصوير والتصميم والمبادرات الإبداعية، وأعمل على بناء لغات بصرية مدروسة تحكي قصصاً عن الناس والأماكن والأفكار.",
     exploreWork:"اكتشف مختارات من أعمالي",heroFoot:"تعبير فني وتواصل بصري هادف",
     introText:"ممارسة إبداعية متعددة التخصصات، تصل التعبير البصري بالتواصل الواضح والهادف.",
