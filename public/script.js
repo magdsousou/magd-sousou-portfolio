@@ -59,53 +59,9 @@ mainNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",close
 year.textContent = new Date().getFullYear();
 let currentLanguage = localStorage.getItem("portfolioLanguage") || "en";
 function applyArabicDesign() {
-  const arabic = currentLanguage === "ar";
-  const setStyle = (selector, styles) => {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    ["fontSize", "translate"].forEach((property) => { el.style[property] = ""; });
-    if (arabic) Object.assign(el.style, styles);
-  };
-  ["#mainNav a"].forEach((selector) => {
-    document.querySelectorAll(selector).forEach((el) => {
-      el.style.fontSize = arabic ? "11px" : "";
-    });
-  });
-  setStyle(".hero .eyebrow", { fontSize: "11px", translate: "0px 0px" });
-  setStyle(".hero h1", { translate: "-1px -4px" });
-  setStyle("#work .section-heading h2", { fontSize: "12px" });
-  const aboutIndex = document.querySelector("#about .section-heading .section-index");
-  if (aboutIndex) aboutIndex.textContent = arabic ? "[ 03 — نبذة عنّي]" : "[ 03 — ABOUT ]";
-  const aboutSide = document.querySelector("#about .about-side-note");
-  if (aboutSide && arabic) aboutSide.textContent = "دمشق، سوريا";
-  setStyle("#about .about-side-note", { fontSize: "12px" });
-  ["#about .fact:nth-child(1) .fact-label", "#about .fact:nth-child(1) p",
-   "#about .fact:nth-child(2) .fact-label", "#about .fact:nth-child(2) p"].forEach((selector) => {
-    setStyle(selector, { fontSize: "12px" });
-  });
-  setStyle(".hero .eyebrow", { fontSize: "11px", translate: "0px 0px" });
-  if (arabic) document.querySelector(".hero .eyebrow")?.style.setProperty("translate", "-10px 11px");
-
-  // Imported visual-editor adjustments for the hero description and work link.
-  const imported = {
-    ar: [
-      [".hero-aside > p", 15, -33, true],
-      [".hero-aside .text-link span:first-child", 4, 4, true],
-      [".hero-aside .text-link", 19, -44, false]
-    ],
-    en: [
-      [".hero-aside > p", -86, 5, true],
-      [".hero-aside .text-link span:first-child", 0, 0, true],
-      [".hero-aside .text-link", -41, -32, false]
-    ]
-  };
-  imported[currentLanguage].forEach(([selector, x, y, clearText]) => {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    el.style.translate = x || y ? `${x}px ${y}px` : "";
-    if (clearText) el.textContent = "";
-  });
+  // Direction, typography, and alignment are handled by the RTL stylesheet.
 }
+
 function setLanguage(language) {
   currentLanguage = language;
   localStorage.setItem("portfolioLanguage", language);
