@@ -14,3 +14,12 @@ body.arabic .about-side{text-align:left}
 body.arabic .about-copy .approach{border-inline-start:0;border-inline-end:2px solid #aeb8a4;padding-inline-start:0;padding-inline-end:20px}
 body.arabic .mobile-group a{padding-left:0;padding-right:12px}
 @media(max-width:800px){body.arabic .hero-content{left:7%;right:7%}body.arabic .hero-photo{inset:0 22% 0 0}body.arabic .hero-overlay{background:linear-gradient(270deg,#171916 0%,#171916e8 24%,#17191680 68%,#17191635 100%),linear-gradient(0deg,#10130f85,transparent 35%)}body.arabic .scroll-cue{left:5%;right:auto}body.arabic .about-side{text-align:right}}
+
+
+/* Visibility safety: page copy must remain visible even if reveal scripting is unavailable. */
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
