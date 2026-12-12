@@ -1,7 +1,14 @@
 # Reel 06
 
-Upload the reel video here (MP4 recommended) and add its cover image.
+Views
+568,380
+Likes
+21,353
+Comments
+147
+Saves
+3,462
+Shares
+27,068
 
-Suggested filenames: `video.mp4` and `cover.jpg`.
-
-Add the Instagram URL and available performance figures when ready.
+https://www.instagram.com/reel/DOEP7t5iC-4/
