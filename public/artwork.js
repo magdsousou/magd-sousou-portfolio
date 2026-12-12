@@ -35,3 +35,6 @@ document.getElementById("nextArtwork").href="/artwork.html?collection="+collecti
 document.getElementById("allWorks").href=back;
 document.getElementById("artworkLanguage").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("portfolioLanguage",lang);renderLanguage();});
 renderLanguage();
+
+const zoomViewer=document.getElementById('artworkZoomViewer'),zoomImage=document.getElementById('artworkZoomImage'),mainArtworkImage=document.getElementById('artworkImage');
+if(mainArtworkImage&&zoomViewer&&zoomImage){mainArtworkImage.addEventListener('click',()=>{zoomImage.src=mainArtworkImage.src;zoomImage.alt=mainArtworkImage.alt;zoomViewer.classList.add('is-open');zoomViewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});document.getElementById('artworkZoomClose').addEventListener('click',()=>{zoomViewer.classList.remove('is-open');zoomViewer.setAttribute('aria-hidden','true');document.body.style.overflow='';});zoomViewer.addEventListener('click',e=>{if(e.target===zoomViewer)document.getElementById('artworkZoomClose').click();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&zoomViewer.classList.contains('is-open'))document.getElementById('artworkZoomClose').click();});}
