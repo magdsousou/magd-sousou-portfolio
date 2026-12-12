@@ -1,7 +1,13 @@
 # Reel 07
 
-Upload the reel video here (MP4 recommended) and add its cover image.
-
-Suggested filenames: `video.mp4` and `cover.jpg`.
-
-Add the Instagram URL and available performance figures when ready.
+Views
+547,524
+Likes
+31,233
+Comments
+167
+Saves
+7,930
+Shares
+9,980
+https://www.instagram.com/reel/DN3Y8MqUMbq/
