@@ -55,3 +55,15 @@ body.arabic .sketch-title-row h1{font-family:var(--arabic);letter-spacing:0;line
 body.arabic .sketches-header{direction:rtl}
 body.arabic .sketch-gallery-heading>p{text-align:right}
 @media(max-width:760px){body.arabic .sketches-header{direction:rtl}}
+
+/* Gallery composition: varied rhythm while keeping each study fully visible */
+.sketches-editorial .sketch-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:38px 16px;align-items:start}
+.sketches-editorial .sketch-tile{grid-column:span 3}
+.sketches-editorial .sketch-tile:nth-child(7n+2),.sketches-editorial .sketch-tile:nth-child(7n+5){margin-top:56px}
+.sketches-editorial .sketch-tile:nth-child(7n+4){margin-top:105px}
+.sketches-editorial .sketch-image{aspect-ratio:4/5;cursor:zoom-in;background:#e5e2d9;padding:clamp(10px,1.5vw,20px)}
+.sketches-editorial .sketch-image img{padding:0;object-fit:contain}
+.sketches-editorial .sketch-tile:hover .sketch-image img{transform:scale(1.025)}
+.sketch-lightbox figure{width:min(78vw,1050px);height:82vh}
+.sketch-lightbox figure img{max-width:100%;max-height:calc(100% - 30px)}
+@media(max-width:760px){.sketches-editorial .sketch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 12px}.sketches-editorial .sketch-tile{grid-column:span 1;margin-top:0}.sketches-editorial .sketch-tile:nth-child(3n){margin-top:34px}.sketches-editorial .sketch-image{aspect-ratio:3/4;padding:9px}}
