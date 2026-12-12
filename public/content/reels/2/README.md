@@ -1,7 +1,12 @@
 # Reel 02
-
-Upload the reel video here (MP4 recommended) and add its cover image.
-
-Suggested filenames: `video.mp4` and `cover.jpg`.
-
-Add the Instagram URL and available performance figures when ready.
+Views
+768,880
+Likes
+51,775
+Comments
+889
+Saves
+5,325
+Shares
+23,561
+https://www.instagram.com/reel/DNYpkyIsLCR/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==
