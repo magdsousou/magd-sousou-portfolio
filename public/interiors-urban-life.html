@@ -31,6 +31,13 @@ body.arabic .session-hero h1{font-family:var(--arabic);letter-spacing:0;text-tra
 body.arabic .session-gallery figcaption{direction:rtl;letter-spacing:0}
 @media(max-width:760px){.session-page{padding-top:66px}.session-hero{padding:52px 7% 35px}.session-hero h1{font-size:clamp(48px,12vw,78px)}.session-bottom{align-items:start;flex-direction:column;gap:20px}.session-info{padding:20px 7%;align-items:start;flex-direction:column}.session-gallery{padding:24px 7% 75px;gap:12px}.session-gallery figure:first-child{grid-column:1/-1}.session-footer{padding:22px 7%;gap:12px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.session-gallery img{transition:none}}
+
+/* Editorial single-image session flow inspired by the Urban Portraits reference */
+.full-gallery,.session-gallery{display:flex!important;flex-direction:column;align-items:stretch;gap:clamp(38px,6vw,78px)!important;padding-top:clamp(28px,4vw,54px)!important}
+.full-gallery figure,.session-gallery figure{display:block;width:100%;margin:0!important;background:transparent!important;overflow:visible!important}
+.full-gallery img,.session-gallery img{display:block;width:100%;height:auto;max-height:90vh;object-fit:contain;object-position:center;background:var(--paper);cursor:zoom-in}
+.full-gallery figcaption,.session-gallery figcaption{padding:10px 2px 0}
+@media(max-width:760px){.full-gallery,.session-gallery{gap:34px!important;padding-bottom:70px!important}.full-gallery img,.session-gallery img{max-height:78svh}}
 </style></head><body>
 <header class="header" id="header"><a class="brand" href="/">MAGD SOUSOU<span>®</span></a>
 <nav class="nav" aria-label="Main navigation"><div class="dropdown" id="portfolioDropdown"><button class="nav-button" id="portfolioButton" aria-expanded="false"><span data-en="PORTFOLIO" data-ar="الأعمال">PORTFOLIO</span><span class="chevron">⌄</span></button><div class="dropdown-menu"><a href="/fine-arts.html" data-en="Fine Arts" data-ar="الفنون التشكيلية">Fine Arts</a><a href="/photography.html" data-en="Photography" data-ar="التصوير">Photography</a><a href="/#work" data-en="Graphic Design" data-ar="التصميم الغرافيكي">Graphic Design</a><a href="/content.html" data-en="Content Creation" data-ar="صناعة المحتوى">Content Creation</a></div></div><a href="/#about" data-en="ABOUT" data-ar="عني">ABOUT</a><a href="/#projects" data-en="PROJECTS" data-ar="المشاريع">PROJECTS</a><a href="/#contact" data-en="CONTACT" data-ar="تواصل">CONTACT</a></nav>
