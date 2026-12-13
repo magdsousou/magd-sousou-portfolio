@@ -67,3 +67,12 @@ body.arabic .sketch-gallery-heading>p{text-align:right}
 .sketch-lightbox figure{width:min(78vw,1050px);height:82vh}
 .sketch-lightbox figure img{max-width:100%;max-height:calc(100% - 30px)}
 @media(max-width:760px){.sketches-editorial .sketch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 12px}.sketches-editorial .sketch-tile{grid-column:span 1;margin-top:0}.sketches-editorial .sketch-tile:nth-child(3n){margin-top:34px}.sketches-editorial .sketch-image{aspect-ratio:3/4;padding:9px}}
+
+
+/* Reference-inspired study sequence: full-width individual works */
+.sketches-editorial .sketch-grid{display:flex;flex-direction:column;gap:clamp(42px,7vw,90px);align-items:stretch}
+.sketches-editorial .sketch-tile{display:block;width:100%;margin:0!important}
+.sketches-editorial .sketch-image{width:100%;height:min(88vh,920px);min-height:420px;aspect-ratio:auto;padding:clamp(16px,4vw,58px);background:var(--paper)}
+.sketches-editorial .sketch-image img{width:100%;height:100%;max-height:100%;object-fit:contain;padding:0}
+.sketches-editorial .sketch-caption{padding:13px 2px 0}
+@media(max-width:760px){.sketches-editorial .sketch-grid{gap:40px}.sketches-editorial .sketch-image{height:72svh;min-height:340px;padding:14px}}
