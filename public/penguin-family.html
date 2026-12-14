@@ -6,16 +6,19 @@
 <meta name="description" content="Penguin Family — a visual identity and creative community project founded and directed by Magd Sousou.">
 <title>Penguin Family — Selected Project | Magd Sousou</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/home.js" defer></script>
 <style>
 :root{--pf-purple:#7b63f2;--pf-paper:#ebe8df}
 body{background:var(--bg);color:var(--ink)}
 .pf-header{position:fixed;background:#20251f;color:#fff;border-bottom-color:#ffffff28}
 .pf-header.scrolled{background:color-mix(in srgb,var(--bg) 95%,transparent);color:var(--ink);border-color:var(--line)}
 .pf-header .brand{font-family:var(--display)}
-.pf-header .nav a{font-size:9px}
-.pf-header .back-link{font:700 9px var(--sans);letter-spacing:.1em;text-decoration:none}
+.pf-header .nav a,.pf-header .nav-button{font-size:9px}
+.pf-header .header-tools{gap:16px}
+.pf-header .theme-toggle,.pf-header .lang,.pf-header .menu{color:inherit}
+.pf-header .menu{display:none}
 .pf-hero{height:min(880px,100svh);min-height:690px;position:relative;overflow:hidden;background:#20251f;color:#fff;display:flex;align-items:flex-end;padding:0 9% 9vh}
 .pf-hero-bg{position:absolute;inset:0;background:url('/graphic-design/penguin-family/02-colors-typography/background%20dark.JPG') center/cover;opacity:.42;mix-blend-mode:screen}
 .pf-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171916 0%,#171916e8 35%,#17191668 72%,#17191640),linear-gradient(0deg,#10130fbb,transparent 65%)}
@@ -90,7 +93,7 @@ body.dark .pf-logo-stage,body.dark .pf-character{background:#292d28}
 body.dark .pf-logo-card.full{background:#eeeae0}
 body.dark .pf-visual-copy p,body.dark .pf-character-copy p{color:#b3b0a5}
 @media(max-width:800px){
-.pf-header{padding:0 5%;height:66px}.pf-header .nav{display:none}.pf-header .back-link{font-size:8px}
+.pf-header{padding:0 5%;height:66px}.pf-header .nav{display:none}.pf-header .menu{display:block}.pf-header .header-tools{gap:12px}
 .pf-hero{height:90svh;min-height:700px;padding:0 7% 13vh}.pf-hero h1{font-size:clamp(68px,15vw,115px)}.pf-hero-content{max-width:100%}.pf-hero-meta{left:7%;right:auto;font-size:7px}.pf-scroll{right:5%;bottom:110px}
 .pf-section,.pf-band{padding:85px 7%}.pf-intro-grid,.pf-visual-grid,.pf-character{grid-template-columns:1fr;gap:25px}.pf-display{font-size:56px}.pf-chapter-head{display:block}.pf-chapter-head>p{margin-top:20px}.pf-logo-stage{padding:5vw;gap:10px}.pf-logo-card img{height:170px}.pf-logo-card.full img{height:210px}.pf-logo-statement{display:block;padding:28px}.pf-logo-statement span{display:block;margin-top:18px}.pf-visual-grid>img{min-height:280px;max-height:380px}.pf-visual-copy{padding:10px 0}.pf-type-grid{grid-template-columns:1fr}.pf-type-card{min-height:200px;padding:28px}.pf-type-card strong{margin-top:25px}.pf-character{padding:7vw}.pf-character img{max-height:350px}.pf-social-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pf-impact{margin-top:40px}.pf-outro{padding:75px 7%;display:block}.pf-outro a{display:inline-block;margin-top:35px}
 }
@@ -100,10 +103,13 @@ body.dark .pf-visual-copy p,body.dark .pf-character-copy p{color:#b3b0a5}
 <body>
 <header class="header pf-header" id="header">
 <a class="brand" href="/">MAGD SOUSOU<span>®</span></a>
-<nav class="nav" aria-label="Project navigation">
-<a href="#identity">THE IDEA</a><a href="#system">IDENTITY</a><a href="#visual-language">VISUAL LANGUAGE</a><a href="#applications">APPLICATIONS</a>
+<nav class="nav" aria-label="Main navigation">
+<div class="dropdown" id="portfolioDropdown"><button class="nav-button" id="portfolioButton" aria-expanded="false"><span data-i18n="portfolio">PORTFOLIO</span><span class="chevron">⌄</span></button><div class="dropdown-menu">
+<a href="/fine-arts.html" data-i18n="fine">Fine Arts</a><a href="/photography.html" data-i18n="photo">Photography</a><a href="/#work" data-i18n="design">Graphic Design</a><a href="/content.html" data-i18n="content">Content Creation</a>
+</div></div>
+<a href="/#about" data-i18n="aboutNav">ABOUT</a><a href="/#projects" data-i18n="projectsNav">PROJECTS</a><a href="/#contact" data-i18n="contactNav">CONTACT</a>
 </nav>
-<a class="back-link" href="/#work">← BACK TO PORTFOLIO</a>
+<div class="header-tools"><button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle day/night"><span class="sun">☼</span><span class="moon">☾</span></button><button class="lang" id="lang">عربي ↗</button><button class="menu" id="menu" aria-label="Open menu">☰</button></div>
 </header>
 <main>
 <section class="pf-hero">
@@ -181,8 +187,6 @@ body.dark .pf-visual-copy p,body.dark .pf-character-copy p{color:#b3b0a5}
 </section>
 <section class="pf-outro"><div><div class="pf-kicker">A COMMUNITY IN MOTION</div><h2>Made to bring<br>people <i>together.</i></h2></div><a href="https://penguinfamily.pages.dev/" target="_blank" rel="noreferrer">EXPLORE PENGUIN FAMILY ↗</a></section>
 </main>
-<footer class="pf-footer"><a class="brand" href="/">MAGD SOUSOU<span>®</span></a><span>© 2026 MAGD SOUSOU</span><a href="/#work">BACK TO PORTFOLIO ↑</a></footer>
-<script>
-(()=>{const header=document.getElementById('header');const update=()=>header.classList.toggle('scrolled',window.scrollY>35);window.addEventListener('scroll',update,{passive:true});update()})();
-</script>
+<footer class="pf-footer"><a class="brand" href="/">MAGD SOUSOU<span>®</span></a><span>© 2026 MAGD SOUSOU</span><a href="/">BACK TO TOP ↑</a></footer>
+<div class="mobile-nav" id="mobileNav"><div class="mobile-group"><b data-i18n="portfolio">PORTFOLIO</b><a href="/fine-arts.html" data-i18n="fine">Fine Arts</a><a href="/photography.html" data-i18n="photo">Photography</a><a href="/#work" data-i18n="design">Graphic Design</a><a href="/content.html" data-i18n="content">Content Creation</a></div><a href="/#about" data-i18n="aboutNav">ABOUT</a><a href="/#projects" data-i18n="projectsNav">PROJECTS</a><a href="/#contact" data-i18n="contactNav">CONTACT</a></div>
 </body></html>
