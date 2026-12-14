@@ -61,3 +61,19 @@ body.portfolio-shell.dark{--forest:#b8c8b8;--lime:#aab9a0}
 @media(max-width:700px){
  .portfolio-shell[dir=rtl] .page-hero:before{background:linear-gradient(270deg,#171916ed 0%,#171916a8 58%,#17191635 100%),linear-gradient(0deg,#10130f88,transparent 45%)}
 }
+
+/* Shared shell refinements for pages that previously carried their own header systems. */
+.portfolio-shell.exhibition-page{font-family:var(--sans)}
+.portfolio-shell.exhibition-page.arabic{font-family:var(--arabic)}
+.portfolio-shell .sketch-statement{background:var(--paper);color:var(--ink)}
+.portfolio-shell .sketch-statement-copy p{color:var(--muted)}
+.portfolio-shell .sketch-statement-label,.portfolio-shell .sketch-statement-label .section-index{color:var(--muted)}
+.portfolio-shell .sketch-title-row h1,.portfolio-shell .sketch-gallery-heading h2,.portfolio-shell .sketches-related>a{color:var(--ink)}
+.portfolio-shell .sketch-title-row h1 em,.portfolio-shell .sketch-gallery-heading h2 em{color:var(--muted)}
+.portfolio-shell .art-image-mat{background:var(--paper)}
+.portfolio-shell .art-info h1{color:var(--ink)}
+.portfolio-shell .carousel-title-row h1,.portfolio-shell .reel-title-row h1,.portfolio-shell .insights-heading h2,.portfolio-shell .performance-heading h2{color:var(--ink)}
+.portfolio-shell .carousel-title-row h1 em,.portfolio-shell .reel-title-row h1 em,.portfolio-shell .insights-heading h2 em,.portfolio-shell .performance-heading h2 em{color:var(--muted)}
+.portfolio-shell .insight-card{background:var(--paper);border-color:var(--line)}
+.portfolio-shell .instagram-button{background:var(--ink);color:var(--bg)}
+.portfolio-shell .reel-source a,.portfolio-shell .reel-bottom a,.portfolio-shell .carousel-bottom-nav a{color:var(--ink)}
