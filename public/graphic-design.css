@@ -1,0 +1,83 @@
+/* Graphic Design hub — aligned with the portfolio's editorial visual system. */
+.graphic-page{padding-top:76px}
+.gd-hero{min-height:650px;display:grid;grid-template-columns:1.02fr .98fr;background:var(--hero);color:#f4f2eb;overflow:hidden}
+.gd-hero-copy{padding:clamp(80px,11vw,150px) 7vw 75px 9vw;display:flex;flex-direction:column;justify-content:center}
+.gd-kicker,.gd-label{font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.gd-hero .gd-kicker{color:#c9c9bf}
+.gd-hero h1{font:400 clamp(58px,8vw,112px)/.92 var(--display);letter-spacing:-.065em;text-transform:uppercase;margin:28px 0}
+.gd-hero h1 em{font-style:normal;color:#b6a48b}
+.gd-hero-copy>p{max-width:450px;color:#ffffffb8;font-size:13px;line-height:1.95}
+.gd-hero-link{display:inline-flex;align-items:center;gap:26px;width:max-content;margin-top:28px;padding-bottom:10px;border-bottom:1px solid #ffffff80;text-decoration:none;font-size:9px;font-weight:700;letter-spacing:.13em}
+.gd-hero-link b{font-size:18px;font-weight:400}
+.gd-hero-art{position:relative;min-height:650px;background:#7b63f2;display:grid;place-items:center;overflow:hidden}
+.gd-hero-art:before,.gd-hero-art:after{content:"";position:absolute;border:1px solid #ffffff45;border-radius:50%;width:70%;aspect-ratio:1}
+.gd-hero-art:after{width:92%}
+.gd-hero-logo{position:relative;z-index:1;width:76%;max-width:560px;max-height:70%;object-fit:contain;filter:drop-shadow(0 24px 30px #241a5b35)}
+.gd-hero-index{position:absolute;bottom:24px;right:28px;color:#ffffffc4;font-size:8px;letter-spacing:.16em}
+.gd-intro{padding:90px 10% 70px}
+.gd-intro-top{display:flex;justify-content:space-between;gap:40px;align-items:start}
+.gd-intro h2{font:400 clamp(38px,5.2vw,68px)/1.06 var(--display);letter-spacing:-.05em;margin:18px 0 0;max-width:650px}
+.gd-intro h2 em{font-style:normal;color:var(--muted)}
+.gd-intro-copy{max-width:390px;color:var(--muted);font-size:12px;line-height:2;padding-top:35px}
+.gd-intro-copy p{margin:0 0 14px}
+.gd-project{padding:35px 10% 110px}
+.gd-project-head{display:flex;align-items:end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:22px}
+.gd-project-head h2{font:400 clamp(28px,4vw,46px)/1 var(--display);letter-spacing:-.04em;margin:10px 0 0}
+.gd-project-head>span{font-size:8px;letter-spacing:.14em;color:var(--muted)}
+.gd-feature{display:grid;grid-template-columns:1.18fr .82fr;min-height:480px;background:var(--paper);text-decoration:none}
+.gd-feature-visual{position:relative;min-height:480px;background:#e3e0d8;display:grid;place-items:center;overflow:hidden;padding:6%}
+.gd-feature-visual img{width:82%;height:82%;max-height:430px;object-fit:contain;transition:transform .8s}
+.gd-feature:hover .gd-feature-visual img{transform:scale(1.035)}
+.gd-feature-visual:after{content:"01 / SELECTED IDENTITY";position:absolute;left:22px;bottom:20px;font-size:8px;letter-spacing:.15em;color:#53544e}
+.gd-feature-copy{padding:clamp(28px,5vw,66px);display:flex;flex-direction:column;justify-content:center}
+.gd-feature-copy .gd-label{color:var(--muted)}
+.gd-feature-copy h3{font:400 clamp(38px,5vw,64px)/.98 var(--display);letter-spacing:-.05em;margin:20px 0}
+.gd-feature-copy h3 em{font-style:normal;color:#7b63f2}
+.gd-feature-copy p{font-size:12px;line-height:1.95;color:var(--muted);max-width:390px}
+.gd-feature-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.gd-feature-meta span{display:block;font-size:8px;letter-spacing:.13em;color:var(--muted);margin-bottom:6px}
+.gd-feature-meta strong{font-size:10px;font-weight:600}
+.gd-feature-cta{margin-top:28px;font-size:9px;font-weight:700;letter-spacing:.13em;border-bottom:1px solid var(--ink);padding-bottom:9px;width:max-content}
+.gd-glimpses{padding:90px 10%;background:var(--paper)}
+.gd-glimpses-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}
+.gd-glimpses-head h2{font:400 clamp(34px,4.8vw,60px)/1 var(--display);letter-spacing:-.05em;margin:14px 0 0}
+.gd-glimpses-head p{max-width:330px;color:var(--muted);font-size:11px;line-height:1.9;margin:0}
+.gd-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gd-preview-grid a{display:block;overflow:hidden;background:#ddd;text-decoration:none}
+.gd-preview-grid img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .7s}
+.gd-preview-grid a:hover img{transform:scale(1.045)}
+.gd-preview-note{display:flex;justify-content:space-between;gap:15px;margin-top:18px;font-size:8px;letter-spacing:.12em;color:var(--muted)}
+.gd-outro{padding:85px 10%;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.gd-outro h2{font:400 clamp(38px,5.5vw,70px)/1 var(--display);letter-spacing:-.05em;margin:16px 0 0}
+.gd-outro h2 em{font-style:normal;color:var(--muted)}
+.gd-outro>a{font-size:9px;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:9px;white-space:nowrap}
+.gd-footer{border-top:1px solid var(--line)}
+body.arabic .gd-hero-copy{direction:rtl;text-align:right}
+body.arabic .gd-hero-index{right:auto;left:28px}
+body.arabic .gd-feature-visual:after{left:auto;right:22px}
+body.arabic .gd-feature-copy,body.arabic .gd-intro{direction:rtl;text-align:right}
+body.arabic .gd-outro{direction:rtl}
+@media(max-width:800px){
+ .graphic-page{padding-top:66px}
+ .gd-hero{grid-template-columns:1fr}
+ .gd-hero-copy{padding:75px 7% 42px}
+ .gd-hero h1{font-size:clamp(58px,13vw,88px);margin:20px 0}
+ .gd-hero-art{min-height:390px}
+ .gd-hero-logo{width:72%;max-height:300px}
+ .gd-intro{padding:65px 7% 45px}
+ .gd-intro-top{display:block}
+ .gd-intro-copy{padding-top:22px}
+ .gd-project{padding:30px 7% 75px}
+ .gd-feature{grid-template-columns:1fr}
+ .gd-feature-visual{min-height:360px}
+ .gd-feature-copy{padding:32px 7% 38px}
+ .gd-glimpses{padding:65px 7%}
+ .gd-glimpses-head{display:block}
+ .gd-glimpses-head p{margin-top:18px}
+ .gd-preview-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .gd-outro{padding:65px 7%;display:block}
+ .gd-outro>a{display:inline-block;margin-top:25px}
+ .gd-project-head{align-items:start;flex-direction:column}
+ .gd-preview-note{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.gd-feature-visual img,.gd-preview-grid img{transition:none}}
