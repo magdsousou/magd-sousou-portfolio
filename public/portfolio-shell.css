@@ -1,0 +1,63 @@
+/* Shared portfolio shell: the same header, controls, typography and surface system as the homepage. */
+body.portfolio-shell{padding-top:76px;--cream:var(--bg);--forest:#35483d;--lime:#aab9a0;min-height:100vh}
+body.portfolio-shell.dark{--forest:#b8c8b8;--lime:#aab9a0}
+.portfolio-shell .header{height:76px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.portfolio-shell .header.scrolled{background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);border-color:var(--line)}
+.portfolio-shell .section-wrap{width:min(1440px,89.6%);margin-inline:auto}
+.portfolio-shell .portfolio-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 5.2%;border-top:1px solid var(--line);font-size:8px;letter-spacing:.13em;color:var(--muted)}
+.portfolio-shell .portfolio-footer .brand{color:var(--ink)}
+.portfolio-shell .portfolio-footer>a:last-child{text-decoration:none;color:var(--ink)}
+.portfolio-shell .mobile-nav{top:76px;max-height:calc(100svh - 76px);overflow:auto}
+.portfolio-shell .page-hero{position:relative;isolation:isolate;min-height:min(760px,78svh);padding:clamp(90px,13vh,150px) 9% 70px;border:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden;background-color:var(--hero);background-position:center 36%;background-size:cover;color:#fff}
+.portfolio-shell .page-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#171916 0%,#171916e8 30%,#171916a8 58%,#17191625 100%),linear-gradient(0deg,#10130f88,transparent 45%)}
+.portfolio-shell .page-hero .section-index{color:#d4d3ca;font:700 9px var(--sans);letter-spacing:.18em}
+.portfolio-shell .page-hero h1{font:400 clamp(72px,10vw,138px)/.9 var(--display);letter-spacing:-.055em;text-transform:uppercase;color:#fff;margin:25px 0}
+.portfolio-shell .page-hero h1 em{font-style:normal;color:#c6c9bd}
+.portfolio-shell .page-hero .back-link{margin-top:12px;color:#fff;border-bottom:1px solid #ffffff90;padding:0 0 10px;font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.portfolio-shell .session-context{margin:42px 0 18px;max-width:760px}
+.portfolio-shell .session-context>p{font-size:13px;line-height:1.95;color:var(--muted)}
+.portfolio-shell .session-facts{border-color:var(--line)}
+.portfolio-shell .full-gallery,.portfolio-shell .session-gallery{padding-bottom:110px}
+.portfolio-shell .full-gallery img,.portfolio-shell .session-gallery img{background:var(--paper)}
+.portfolio-shell .sketches-editorial .sketch-title-row h1,.portfolio-shell .sketch-gallery-heading h2,.portfolio-shell .sketches-related>a{color:var(--ink)}
+.portfolio-shell .sketches-editorial .sketch-title-row h1 em,.portfolio-shell .sketch-gallery-heading h2 em{color:var(--muted)}
+.portfolio-shell .sketch-statement{background:var(--paper);color:var(--ink)}
+.portfolio-shell .sketch-statement-copy p{color:var(--muted)}
+.portfolio-shell .sketch-statement-label,.portfolio-shell .sketch-statement-label .section-index{color:var(--muted)}
+.portfolio-shell .sketch-image{background:var(--paper)}
+.portfolio-shell .art-main{padding-top:54px}
+.portfolio-shell .art-header{display:none}
+.portfolio-shell .art-topline{display:none}
+.portfolio-shell .art-image-mat{background:var(--paper)}
+.portfolio-shell .art-info h1{color:var(--ink)}
+.portfolio-shell .carousel-header,.portfolio-shell .reel-header{display:none}
+.portfolio-shell .carousel-main,.portfolio-shell .reel-main{padding-top:clamp(45px,7vw,90px)}
+.portfolio-shell .carousel-title-row h1,.portfolio-shell .reel-title-row h1,.portfolio-shell .insights-heading h2,.portfolio-shell .performance-heading h2{font-family:var(--display);color:var(--ink)}
+.portfolio-shell .carousel-title-row h1 em,.portfolio-shell .reel-title-row h1 em,.portfolio-shell .insights-heading h2 em,.portfolio-shell .performance-heading h2 em{color:var(--muted)}
+.portfolio-shell .carousel-total-views strong,.portfolio-shell .metric-value{color:var(--ink)}
+.portfolio-shell .insight-card{background:var(--paper);border-color:var(--line)}
+.portfolio-shell .instagram-button{background:var(--ink);color:var(--bg)}
+.portfolio-shell .reel-source a,.portfolio-shell .reel-bottom a,.portfolio-shell .carousel-bottom-nav a{color:var(--ink)}
+.portfolio-shell .viewer{background:#171916}
+.portfolio-shell .page-hero, .portfolio-shell .sketch-hero{scroll-margin-top:76px}
+.portfolio-shell[dir=rtl] .page-hero{align-items:flex-start;text-align:right}
+.portfolio-shell[dir=rtl] .page-hero:before{background:linear-gradient(270deg,#171916 0%,#171916e8 30%,#171916a8 58%,#17191625 100%),linear-gradient(0deg,#10130f88,transparent 45%)}
+.portfolio-shell[dir=rtl] .carousel-total-views{text-align:left}
+.portfolio-shell[dir=rtl] .page-hero h1{font-family:var(--arabic);letter-spacing:0;line-height:1.2}
+.portfolio-shell[dir=rtl] .sketch-title-row h1,.portfolio-shell[dir=rtl] .sketch-gallery-heading h2{font-family:var(--arabic);letter-spacing:0}
+.portfolio-shell[dir=rtl] .art-info h1,.portfolio-shell[dir=rtl] .carousel-title-row h1,.portfolio-shell[dir=rtl] .reel-title-row h1{font-family:var(--arabic);letter-spacing:0}
+@media(max-width:800px){
+ body.portfolio-shell{padding-top:66px}
+ .portfolio-shell .header{height:66px;padding:0 5%}
+ .portfolio-shell .mobile-nav{top:66px;max-height:calc(100svh - 66px)}
+ .portfolio-shell .page-hero{min-height:68svh;padding:80px 7% 55px;background-position:center}
+ .portfolio-shell .page-hero:before{background:linear-gradient(90deg,#171916ed 0%,#171916a8 58%,#17191635 100%),linear-gradient(0deg,#10130f88,transparent 45%)}
+ .portfolio-shell .page-hero h1{font-size:clamp(65px,14vw,105px)}
+ .portfolio-shell .section-wrap{width:90%}
+ .portfolio-shell .portfolio-footer{padding:20px 5%;flex-wrap:wrap;gap:14px}
+ .portfolio-shell .full-gallery,.portfolio-shell .session-gallery{gap:34px!important;padding-bottom:75px!important}
+ .portfolio-shell .carousel-main,.portfolio-shell .reel-main{padding-top:34px}
+}
+@media(max-width:700px){
+ .portfolio-shell[dir=rtl] .page-hero:before{background:linear-gradient(270deg,#171916ed 0%,#171916a8 58%,#17191635 100%),linear-gradient(0deg,#10130f88,transparent 45%)}
+}
