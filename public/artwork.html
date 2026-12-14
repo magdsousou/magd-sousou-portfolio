@@ -8,15 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/artwork-editorial.css">
 <script src="/artwork.js" defer></script><script src="/artwork-editorial.js" defer></script>
-</head>
-<body class="artwork-editorial">
-<div class="art-topline"><span data-ar="ممارسة فنية مستقلة" data-en="INDEPENDENT CREATIVE PRACTICE">INDEPENDENT CREATIVE PRACTICE</span><span>MAGD SOUSOU / FINE ARTS</span></div>
+<link rel="stylesheet" href="/portfolio-shell.css"></head>
+<body class="artwork-editorial portfolio-shell">
+
 <a id="backCollection" href="/fine-arts.html" hidden></a>
-<header class="art-header">
-<a class="art-wordmark" href="/">MS<span>.</span></a>
-<nav><a href="/fine-arts.html" data-ar="الفنون التشكيلية" data-en="Fine Arts">Fine Arts</a><a href="/solo-exhibition.html" id="soloNav" data-ar="المعرض الفردي" data-en="Solo Exhibition">Solo Exhibition</a><a href="/sketches.html" id="sketchNav" data-ar="الدراسات والسكتشات" data-en="Studies & Sketches">Studies & Sketches</a></nav>
-<div class="art-tools"><button id="artworkTheme" type="button" aria-label="Toggle day and night mode">◐</button><button class="language-toggle" id="artworkLanguage" type="button">عربي ↗</button></div>
-</header>
+<header class="header scrolled" id="header"><a class="brand" href="/">MAGD SOUSOU<span>®</span></a><nav class="nav" aria-label="Main navigation"><div class="dropdown" id="portfolioDropdown"><button class="nav-button" id="portfolioButton" aria-expanded="false"><span data-i18n="portfolio">PORTFOLIO</span><span class="chevron">⌄</span></button><div class="dropdown-menu"><a href="/fine-arts.html" data-i18n="fine">Fine Arts</a><a href="/photography.html" data-i18n="photo">Photography</a><a href="/#work" data-i18n="design">Graphic Design</a><a href="/content.html" data-i18n="content">Content Creation</a></div></div><a href="/#about" data-i18n="aboutNav">ABOUT</a><a href="/#projects" data-i18n="projectsNav">PROJECTS</a><a href="/#contact" data-i18n="contactNav">CONTACT</a></nav><div class="header-tools"><button class="theme-toggle" id="themeToggle" aria-label="Toggle day/night" title="Toggle day/night"><span class="sun">☼</span><span class="moon">☾</span></button><button class="lang" id="lang">عربي ↗</button><button class="menu" id="menu" aria-label="Open menu">☰</button></div></header>
 <main class="art-main section-wrap">
 <div class="art-breadcrumb"><a href="/fine-arts.html" data-ar="الفنون التشكيلية" data-en="FINE ARTS">FINE ARTS</a><span>/</span><span id="artworkCollection">COLLECTION</span><span class="art-count" id="artworkNumber">[ 01 — 16 ]</span></div>
 <section class="art-detail-grid">
@@ -39,5 +35,5 @@
 </nav>
 </main>
 <div class="artwork-zoom-viewer" id="artworkZoomViewer" aria-hidden="true"><button id="artworkZoomClose" aria-label="Close image">×</button><img id="artworkZoomImage" src="" alt=""></div>
-<footer class="art-footer"><a class="art-wordmark" href="/">MS<span>.</span></a><span>© <span id="artYear"></span> MAGD SOUSOU</span><a href="/fine-arts.html" data-ar="العودة إلى الفنون التشكيلية ↑" data-en="BACK TO FINE ARTS ↑">BACK TO FINE ARTS ↑</a></footer>
-</body></html>
+<footer class="portfolio-footer"><a class="brand" href="/">MAGD SOUSOU<span>®</span></a><span>© 2026 MAGD SOUSOU</span><a href="/">BACK TO HOME ↑</a></footer>
+<div class="mobile-nav" id="mobileNav"><div class="mobile-group"><b data-i18n="portfolio">PORTFOLIO</b><a href="/fine-arts.html" data-i18n="fine">Fine Arts</a><a href="/photography.html" data-i18n="photo">Photography</a><a href="/#work" data-i18n="design">Graphic Design</a><a href="/content.html" data-i18n="content">Content Creation</a></div><a href="/#about" data-i18n="aboutNav">ABOUT</a><a href="/#projects" data-i18n="projectsNav">PROJECTS</a><a href="/#contact" data-i18n="contactNav">CONTACT</a></div><script src="/portfolio-shell.js" defer></script></body></html>
