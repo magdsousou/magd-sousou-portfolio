@@ -23,3 +23,47 @@ body.arabic .mobile-group a{padding-left:0;padding-right:12px}
   transform: none !important;
   visibility: visible !important;
 }
+
+
+/* Homepage disciplines: four equal primary sections */
+.work-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.work-card,
+.work-card.tall,
+.work-card.wide{
+  grid-column:auto;
+  grid-row:auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:3 / 4;
+}
+.work-card img{object-fit:cover}
+.work-overlay{padding:clamp(16px,1.8vw,25px)}
+.work-overlay span{font-size:clamp(7px,.62vw,9px);line-height:1.5}
+.work-overlay strong{font-size:clamp(19px,2vw,29px);line-height:1.2;margin:10px 0}
+.work-overlay b{font-size:8px}
+.work-disclaimer{margin-top:20px}
+@media(max-width:1050px){
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .work-card,.work-card.tall,.work-card.wide{aspect-ratio:4 / 5}
+  .work-overlay{padding:22px}
+  .work-overlay strong{font-size:clamp(24px,3.2vw,36px)}
+}
+@media(max-width:800px){
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .work-card,.work-card.tall,.work-card.wide{grid-column:auto;grid-row:auto;aspect-ratio:3 / 4;height:auto;min-height:0;max-height:none}
+  .work-overlay{padding:16px}
+  .work-overlay span{font-size:7px;letter-spacing:.09em}
+  .work-overlay strong{font-size:clamp(18px,4vw,27px);line-height:1.2;margin:9px 0}
+  .work-overlay b{font-size:7px}
+}
+@media(max-width:380px){
+  .work-grid{gap:9px}
+  .work-overlay{padding:12px}
+  .work-overlay strong{font-size:17px}
+}
