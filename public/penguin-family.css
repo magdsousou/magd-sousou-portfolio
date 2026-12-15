@@ -1,3 +1,6 @@
+/* Local typefaces from the Penguin Family identity guide. */
+@font-face{font-family:'PF Handmade';src:url('/graphic-design/penguin-family/02-colors-typography/Handmade.otf') format('opentype');font-display:swap}
+@font-face{font-family:'PF Hekayat';src:url('/graphic-design/penguin-family/02-colors-typography/hekayat-regular.ttf') format('truetype');font-display:swap}
 /* Penguin Family case study — editorial system aligned with the main portfolio. */
 .penguin-case-page{padding-top:76px;overflow:hidden}
 .pf-hero{position:relative;min-height:min(790px,88svh);display:grid;grid-template-columns:1.05fr .95fr;background:#20251f;color:#f4f2eb;overflow:hidden}
