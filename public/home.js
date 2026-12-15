@@ -4,6 +4,53 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 portfolioButton.addEventListener('click',e=>{e.stopPropagation();const open=dropdown.classList.toggle('open');portfolioButton.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!dropdown.contains(e.target)){dropdown.classList.remove('open');portfolioButton.setAttribute('aria-expanded','false')}});
 menu.addEventListener('click',()=>mobile.classList.toggle('open'));mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobile.classList.remove('open')));
 const savedTheme=localStorage.getItem('magd-preview-theme');if(savedTheme==='dark')document.body.classList.add('dark');theme.addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('magd-preview-theme',document.body.classList.contains('dark')?'dark':'light');theme.setAttribute('aria-label',document.body.classList.contains('dark')?'Switch to day mode':'Switch to night mode')});
+// Rotate each discipline card through images from its own portfolio section.
+const workSlides=[
+  {selector:'.work-card.tall img',images:[
+    '/fine-arts/solo-exhibition-1/٢٠٢٤_٠٦_١٤_١٠_٥١_IMG_4199.JPEG',
+    '/fine-arts/solo-exhibition-1/٢٠٢٤_٠٦_١٤_١٠_٤٨_IMG_4188.JPEG',
+    '/fine-arts/solo-exhibition-1/٢٠٢٤_٠٦_١٤_١٠_٥٠_IMG_4195.JPEG',
+    '/fine-arts/studies-in-the-origin-of-memory/01.png',
+    '/fine-arts/studies-in-the-origin-of-memory/06.png',
+    '/fine-arts/studies-in-the-origin-of-memory/12.png'
+  ]},
+  {selector:'.work-card:not(.tall):not(.wide) img[href]',images:[]},
+  {selector:'.work-card[href="/photography.html"] img',images:[
+    '/photography/ig_magd_suso_photography_C8RV3HlMLLu_001_image.jpg',
+    '/photography/ig_magd_suso_photography_C8XKi-DMJIQ_001_image.jpg',
+    '/photography/ig_magd_suso_photography_C8byWoEMn47_001_image.jpg',
+    '/photography/ig_magd_suso_photography_DAbY5trMr82_001_image.jpg',
+    '/photography/wadi-alnassara/٢٠٢٦_٠٤_٣٠_٢١_٤٣_IMG_3969.JPG',
+    '/photography/yara/01.jpg'
+  ]},
+  {selector:'.work-card[href="/graphic-design.html"] img',images:[
+    '/graphic-design/penguin-family/01-logo/Logo_full_color.png',
+    '/graphic-design/penguin-family/03-social-media-posts/Post-01/1.png',
+    '/graphic-design/penguin-family/03-social-media-posts/Post-02/1.png',
+    '/graphic-design/penguin-family/03-social-media-posts/Post-03/1.png',
+    '/graphic-design/penguin-family/03-social-media-posts/Post-04/1.png',
+    '/graphic-design/penguin-family/03-social-media-posts/Post-05/01.png'
+  ]},
+  {selector:'.work-card.wide img',images:[
+    '/content/carousels/1/01.jpg',
+    '/content/carousels/2/01.jpg',
+    '/content/carousels/3/01.jpg',
+    '/content/carousels/4/01.jpg',
+    '/content/carousels/5/01.jpg',
+    '/content/carousels/6/01.jpg',
+    '/content/carousels/7/01.jpg'
+  ]}
+];
+workSlides.forEach(group=>{
+  const img=$(group.selector);
+  if(!img||group.images.length<2)return;
+  let index=0;
+  window.setInterval(()=>{
+    index=(index+1)%group.images.length;
+    img.classList.add('is-changing');
+    window.setTimeout(()=>{img.src=group.images[index];img.classList.remove('is-changing')},350);
+  },4600);
+});
 const dict={
 preview:['EXPERIMENTAL VERSION','نسخة تجريبية'],notmain:['SEPARATE FROM THE MAIN WEBSITE','منفصلة عن الموقع الأساسي'],portfolio:['PORTFOLIO','البورتفوليو'],fine:['Fine Arts','الفنون التشكيلية'],photo:['Photography','التصوير الفوتوغرافي'],design:['Graphic Design','التصميم الغرافيكي'],content:['Content Creation','صناعة المحتوى'],aboutNav:['ABOUT','من أنا'],projectsNav:['PROJECTS','المشاريع'],contactNav:['CONTACT','تواصل'],
 kicker:['VISUAL ARTIST · PHOTOGRAPHER · DESIGNER','فنان تشكيلي · مصور فوتوغرافي · مصمم غرافيك'],firstName:['MAGD','مجد'],lastName:['SOUSOU.','سوسو.'],role:['Visual Designer & Content Creator','مصمم بصري وصانع محتوى'],heroDesc:['I move between visual art, photography, design, and creative initiatives — building thoughtful visual languages for stories, people, and places.','أتنقل بين الفنون البصرية والتصوير والتصميم والمبادرات الإبداعية، وأعمل على بناء لغات بصرية مدروسة للحكايات والأشخاص والأماكن.'],explore:['EXPLORE SELECTED WORK','استكشف أعمالاً مختارة'],location:['DAMASCUS, SYRIA','دمشق، سوريا'],heroFoot:['ARTISTIC EXPRESSION & MEANINGFUL COMMUNICATION','تعبير فني وتواصل هادف'],scroll:['SCROLL TO EXPLORE','مرّر لاكتشاف المزيد'],
