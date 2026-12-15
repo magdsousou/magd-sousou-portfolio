@@ -8,7 +8,7 @@
 .pf-back{color:inherit;text-decoration:none;border-bottom:1px solid #f7ebd577;padding-bottom:7px}
 .pf-hero-main{display:grid;grid-template-columns:1fr .9fr;gap:7%;align-items:center;padding:65px 0}
 .pf-kicker{font-size:9px;letter-spacing:.18em}
-.pf-hero h1{font:400 clamp(70px,11vw,150px)/.82 var(--pf-display);letter-spacing:-.075em;margin:28px 0 22px}
+.pf-hero h1{font:400 clamp(70px,11vw,150px)/.9 var(--pf-display);letter-spacing:-.075em;margin:28px 0 22px}
 .pf-hero h1 em{font-style:normal;color:#e8c9a0}
 .pf-tagline{font-size:clamp(17px,2vw,24px);margin:0 0 40px}
 .pf-hero-role{display:flex;flex-direction:column;gap:8px;border-top:1px solid #f7ebd566;padding-top:16px;max-width:330px}
@@ -22,7 +22,7 @@
 .pf-section-index{display:flex;align-items:center;gap:15px;font-size:9px;letter-spacing:.16em;color:var(--pf-muted);margin-bottom:45px}
 .pf-section-index span:first-child{color:var(--pf-orange);font-weight:bold}
 .pf-concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}
-.pf-concept h2,.pf-section-heading h2,.pf-character-copy h2,.pf-social-intro h2,.pf-outro h2{font:400 clamp(42px,6.2vw,82px)/.98 var(--pf-display);letter-spacing:-.06em;margin:0}
+.pf-concept h2,.pf-section-heading h2,.pf-character-copy h2,.pf-social-intro h2,.pf-outro h2{font:400 clamp(42px,6.2vw,82px)/1.08 var(--pf-display);letter-spacing:-.06em;margin:0}
 .pf-concept h2 em,.pf-section-heading h2 em,.pf-character-copy h2 em,.pf-social-intro h2 em,.pf-outro h2 em{font-style:normal;color:var(--pf-orange)}
 .pf-copy{max-width:570px;font-size:15px;line-height:1.9}
 .pf-copy>p,.pf-section-heading>p,.pf-character-copy>p,.pf-social-intro>p{margin:0 0 28px;color:var(--pf-muted);font-size:14px;line-height:2}
@@ -113,8 +113,8 @@
 .pf-case[dir=rtl] .pf-swatch{text-align:right}
 .pf-case[dir=rtl] .pf-post-caption{direction:rtl}
 .pf-case[dir=rtl] .pf-outro-links{text-align:right}
-.pf-case[dir=rtl] .pf-hero h1,.pf-case[dir=rtl] .pf-concept h2,.pf-case[dir=rtl] .pf-section-heading h2,.pf-case[dir=rtl] .pf-character-copy h2,.pf-case[dir=rtl] .pf-social-intro h2,.pf-case[dir=rtl] .pf-outro h2{font-family:PFHekayat,Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.2}
-.pf-case[dir=rtl] .pf-hero h1{font-size:clamp(62px,9vw,120px)}
+.pf-case[dir=rtl] .pf-hero h1,.pf-case[dir=rtl] .pf-concept h2,.pf-case[dir=rtl] .pf-section-heading h2,.pf-case[dir=rtl] .pf-character-copy h2,.pf-case[dir=rtl] .pf-social-intro h2,.pf-case[dir=rtl] .pf-outro h2{font-family:PFHekayat,Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.32}
+.pf-case[dir=rtl] .pf-hero h1{font-size:clamp(62px,9vw,120px);line-height:1.25}
 .pf-case[dir=rtl] .pf-copy,.pf-case[dir=rtl] .pf-concept-points,.pf-case[dir=rtl] .pf-guidelines,.pf-case[dir=rtl] .pf-character-copy p,.pf-case[dir=rtl] .pf-social-intro>p,.pf-case[dir=rtl] .pf-outro>div>p{font-family:Tahoma,Arial,sans-serif}
 @media(max-width:850px){
  .pf-hero{min-height:auto;padding:20px 7% 22px}.pf-hero-main{grid-template-columns:1fr;gap:35px;padding:70px 0 55px}.pf-hero-image{min-height:290px}.pf-hero-image img{max-height:270px}
