@@ -5,8 +5,8 @@ function renderLanguage(){document.documentElement.lang=lang;document.documentEl
 function renderGallery(){const grid=document.getElementById("exhibitionGrid");grid.innerHTML=artworks.map((art,i)=>'<a class="exhibition-artwork" data-index="'+i+'" href="/artwork.html?collection=solo&id='+art.id+'" aria-label="'+(lang==="ar"?"عرض العمل الفني ":"View artwork ")+(i+1)+'"><div class="exhibition-artwork-image"><img src="'+art.src+'" alt="'+(lang==="ar"?"عمل فني ":"Artwork ")+(i+1)+'" loading="lazy"><span class="artwork-open">↗</span></div><div class="exhibition-artwork-caption"><span>'+String(i+1).padStart(2,'0')+'</span><span>'+(lang==="ar"?"عمل فني":"ARTWORK")+'</span></div></a>').join("");}
 function openSoloViewer(i){const viewer=document.getElementById('soloViewer');if(!viewer)return;const n=(i+artworks.length)%artworks.length,art=artworks[n];viewer.dataset.index=String(n);document.getElementById('soloViewerImage').src=art.src;document.getElementById('soloViewerImage').alt=(lang==='ar'?'عمل فني ':'Artwork ')+(n+1);document.getElementById('soloViewerCaption').textContent=String(n+1).padStart(2,'0')+' / '+String(artworks.length).padStart(2,'0');document.getElementById('soloViewerDetails').href='/artwork.html?collection=solo&id='+art.id;document.getElementById('soloViewerDetails').textContent=lang==='ar'?'تفاصيل العمل الفني ↗':'VIEW ARTWORK DETAILS ↗';viewer.classList.add('is-open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeSoloViewer(){const viewer=document.getElementById('soloViewer');if(!viewer)return;viewer.classList.remove('is-open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-document.getElementById("exhibitionLanguage").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("portfolioLanguage",lang);renderLanguage();renderGallery();});
-document.getElementById("exhibitionYear").textContent=new Date().getFullYear();renderLanguage();renderGallery();
+document.getElementById("exhibitionLanguage").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("portfolioLanguage",lang);renderLanguage();renderGallery();renderOpeningGallery();});
+document.getElementById("exhibitionYear").textContent=new Date().getFullYear();renderLanguage();renderGallery();renderOpeningGallery();
 const soloGrid=document.getElementById('exhibitionGrid');
 if(soloGrid){soloGrid.addEventListener('click',e=>{const tile=e.target.closest('.exhibition-artwork');if(!tile)return;e.preventDefault();openSoloViewer(Number(tile.dataset.index)||0);});}
 document.getElementById('soloViewerClose')?.addEventListener('click',closeSoloViewer);
@@ -14,3 +14,45 @@ document.getElementById('soloViewerPrev')?.addEventListener('click',()=>openSolo
 document.getElementById('soloViewerNext')?.addEventListener('click',()=>openSoloViewer(Number(document.getElementById('soloViewer').dataset.index)+1));
 document.getElementById('soloViewer')?.addEventListener('click',e=>{if(e.target.id==='soloViewer')closeSoloViewer();});
 document.addEventListener('keydown',e=>{const v=document.getElementById('soloViewer');if(!v?.classList.contains('is-open'))return;if(e.key==='Escape')closeSoloViewer();if(e.key==='ArrowLeft')openSoloViewer(Number(v.dataset.index)+1);if(e.key==='ArrowRight')openSoloViewer(Number(v.dataset.index)-1);});
+
+
+/* Exhibition opening photographs: separate gallery with uncropped lightbox navigation */
+const openingPhotos=["3219811604980973.jpg","3219811628314304.jpg","3219811671647633.jpg","3219811921647608.jpg","3219812094980924.jpg","3219812181647582.jpg","3219812331647567.jpg","3219812521647548.jpg","3219812761647524.jpg","3219812771647523.jpg","3219812871647513.jpg","3219812928314174.jpg","3219813184980815.jpg","3219813238314143.jpg","3219813328314134.jpg","3219813394980794.jpg","3219813464980787.jpg","3219813484980785.jpg","3219813578314109.jpg","3219813661647434.jpg","3219813838314083.jpg","3219814061647394.jpg","3219814071647393.jpg","3219814321647368.jpg","3219814771647323.jpg","3219814801647320.jpg","3219814974980636.jpg","3219815071647293.jpg"];
+function renderOpeningGallery(){
+ const grid=document.getElementById('openingGalleryGrid');
+ if(!grid)return;
+ grid.innerHTML=openingPhotos.map((file,i)=>'<button class="opening-photo" type="button" data-index="'+i+'" aria-label="'+(lang==='ar'?'عرض صورة الافتتاح ':'View opening photo ')+(i+1)+'"><img src="/fine-arts/solo-exhibition-1/opening/'+file+'" alt="'+(lang==='ar'?'صورة من افتتاح المعرض ':'Exhibition opening photograph ')+(i+1)+'" loading="lazy"><span>'+String(i+1).padStart(2,'0')+' / '+String(openingPhotos.length).padStart(2,'0')+'</span></button>').join('');
+}
+function openOpeningViewer(index){
+ const viewer=document.getElementById('openingViewer');if(!viewer)return;
+ const i=(index+openingPhotos.length)%openingPhotos.length;
+ viewer.dataset.index=String(i);
+ const img=document.getElementById('openingViewerImage');
+ img.src='/fine-arts/solo-exhibition-1/opening/'+openingPhotos[i];
+ img.alt=(lang==='ar'?'صورة من افتتاح المعرض ':'Exhibition opening photograph ')+(i+1);
+ document.getElementById('openingViewerCaption').textContent=String(i+1).padStart(2,'0')+' / '+String(openingPhotos.length).padStart(2,'0');
+ viewer.classList.add('is-open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeOpeningViewer(){
+ const viewer=document.getElementById('openingViewer');if(!viewer)return;
+ viewer.classList.remove('is-open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';
+}
+const openingGrid=document.getElementById('openingGalleryGrid');
+openingGrid?.addEventListener('click',e=>{const tile=e.target.closest('.opening-photo');if(tile)openOpeningViewer(Number(tile.dataset.index)||0);});
+document.querySelector('.opening-viewer-close')?.addEventListener('click',closeOpeningViewer);
+document.querySelector('.opening-viewer-prev')?.addEventListener('click',()=>openOpeningViewer(Number(document.getElementById('openingViewer').dataset.index)-1));
+document.querySelector('.opening-viewer-next')?.addEventListener('click',()=>openOpeningViewer(Number(document.getElementById('openingViewer').dataset.index)+1));
+document.getElementById('openingViewer')?.addEventListener('click',e=>{if(e.target.id==='openingViewer')closeOpeningViewer();});
+let openingTouchStart=0;
+document.getElementById('openingViewerImage')?.addEventListener('touchstart',e=>{openingTouchStart=e.changedTouches[0].clientX;},{passive:true});
+document.getElementById('openingViewerImage')?.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-openingTouchStart;if(Math.abs(dx)>45)openOpeningViewer(Number(document.getElementById('openingViewer').dataset.index)+(dx<0?1:-1));},{passive:true});
+let artworkTouchStart=0;
+document.getElementById('soloViewerImage')?.addEventListener('touchstart',e=>{artworkTouchStart=e.changedTouches[0].clientX;},{passive:true});
+document.getElementById('soloViewerImage')?.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-artworkTouchStart;if(Math.abs(dx)>45)openSoloViewer(Number(document.getElementById('soloViewer').dataset.index)+(dx<0?1:-1));},{passive:true});
+document.addEventListener('keydown',e=>{
+ const opening=document.getElementById('openingViewer');
+ if(!opening?.classList.contains('is-open'))return;
+ if(e.key==='Escape')closeOpeningViewer();
+ if(e.key==='ArrowRight')openOpeningViewer(Number(opening.dataset.index)-1);
+ if(e.key==='ArrowLeft')openOpeningViewer(Number(opening.dataset.index)+1);
+});
