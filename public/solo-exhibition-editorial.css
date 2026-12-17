@@ -176,3 +176,17 @@ body.arabic .solo-viewer .solo-viewer-close{right:auto;left:30px}
  .solo-editorial .exhibition-grid{grid-template-columns:1fr;gap:26px}
  .solo-editorial .exhibition-artwork-image{padding:10px}
 }
+
+
+/* Four-work preview with an intentional reveal of the complete collection */
+.solo-editorial .gallery-expand{
+ display:flex;align-items:center;justify-content:space-between;gap:24px;
+ width:min(100%,340px);margin:clamp(34px,5vw,58px) auto 0;padding:16px 2px;
+ border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+ background:transparent;color:var(--ink);cursor:pointer;
+ font:700 9px var(--sans);letter-spacing:.13em;text-align:start;
+}
+.solo-editorial .gallery-expand b{font:20px var(--sans);font-weight:400;transition:transform .25s}
+.solo-editorial .gallery-expand[aria-expanded="true"] b{transform:rotate(180deg)}
+.solo-editorial .gallery-expand:hover{color:#879889}
+.solo-editorial .gallery-expand[hidden]{display:none}
