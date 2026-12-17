@@ -101,3 +101,7 @@ body.dark.fine-arts-hub .fa-preview-art{background:#30352e}
  .fa-collection-preview{gap:8px}
  .fa-preview-art{padding:7px}
 }
+
+
+/* The exhibitions and teaching experience are presented as separate editorial sections. */
+.fa-experience-grid.fa-single-column{grid-template-columns:minmax(0,1fr);gap:0;max-width:920px}
