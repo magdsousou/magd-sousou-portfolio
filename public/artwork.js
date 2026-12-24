@@ -2,7 +2,7 @@ const artworks=[{"id":"01","src":"/fine-arts/solo-exhibition-1/%D9%A2%D9%A0%D9%A
 
 const soloDetails=[["مواد مختلفة على قماش",2023,"100×80 cm"],["مواد مختلفة على قماش",2023,"100×80 cm"],["مواد مختلفة على قماش",2023,"100×80 cm"],["مواد مختلفة على قماش",2023,"90×70 cm"],["مواد مختلفة على قماش",2022,"120×90 cm"],["مواد مختلفة على قماش",2023,"100×80 cm"],["مواد مختلفة على قماش",2023,"100×80 cm"],["مواد مختلفة على قماش",2022,"120×90 cm"],["مواد مختلفة على قماش",2023,"100×80 cm"],["مواد مختلفة على قماش",2023,"100×100 cm"],["مواد مختلفة على قماش",2023,"100×80 cm"],["مواد مختلفة على قماش",2023,"100×100 cm"],["فحم على ورق",2023,"110×60 cm"],["مواد مختلفة على قماش",2023,"70×50 cm"],["مواد مختلفة على قماش",2023,"70×50 cm"],["مواد مختلفة على قماش",2023,"70×50 cm"],["مواد مختلفة على قماش",2022,"120×90 cm"],["مواد مختلفة على قماش",2022,"120×90 cm"],["مواد مختلفة على قماش",2023,"120×300 cm"]];
 const sketchWorks=Array.from({length:16},(_,i)=>({id:String(i+1).padStart(2,'0'),src:'/fine-arts/studies-in-the-origin-of-memory/'+String(i+1).padStart(2,'0')+'.png'}));
-let lang=localStorage.getItem("portfolioLanguage")==="ar"?"ar":"en";
+let lang=(localStorage.getItem("magd-home-language")||localStorage.getItem("portfolioLanguage"))==="ar"?"ar":"en";
 const params=new URLSearchParams(location.search),collection=params.get('collection')==='sketches'?'sketches':'solo';
 const works=collection==='sketches'?sketchWorks:artworks;
 let index=works.findIndex(a=>a.id===String(params.get("id")||"01").padStart(2,'0'));if(index<0)index=0;const art=works[index];
@@ -10,7 +10,6 @@ const back=collection==='sketches'?'/sketches.html':'/solo-exhibition.html';
 function renderLanguage(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-ar][data-en]").forEach(el=>el.innerHTML=el.dataset[lang]);
- document.getElementById("artworkLanguage").innerHTML=(lang==="ar"?"English":"عربي")+' <span>↗</span>';
  const kind=collection==='sketches'?(lang==='ar'?'دراسة':'Study'):(lang==='ar'?'عمل فني':'Artwork');
  const collectionName=collection==='sketches'?(lang==='ar'?'دراسات في أصل الذاكرة':'STUDIES IN THE ORIGIN OF MEMORY'):(lang==='ar'?'المعرض الفردي الأول':'THE FIRST SOLO EXHIBITION');
  document.title=kind+' '+art.id+' — Magd Sousou';
@@ -33,7 +32,7 @@ document.getElementById("artworkImage").src=art.src;document.getElementById("art
 document.getElementById("previousArtwork").href="/artwork.html?collection="+collection+"&id="+works[(index+works.length-1)%works.length].id;
 document.getElementById("nextArtwork").href="/artwork.html?collection="+collection+"&id="+works[(index+1)%works.length].id;
 document.getElementById("allWorks").href=back;
-document.getElementById("artworkLanguage").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("portfolioLanguage",lang);renderLanguage();});
+document.getElementById("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("magd-home-language",lang);localStorage.setItem("portfolioLanguage",lang);renderLanguage();});
 renderLanguage();
 
 const zoomViewer=document.getElementById('artworkZoomViewer'),zoomImage=document.getElementById('artworkZoomImage'),mainArtworkImage=document.getElementById('artworkImage');
